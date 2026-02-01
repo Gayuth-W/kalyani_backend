@@ -1,5 +1,6 @@
 package com.Kalyani.jewellers.CODEXA_backend.service;
 
+import com.Kalyani.jewellers.CODEXA_backend.dto.UserUpdateDTO;
 import com.Kalyani.jewellers.CODEXA_backend.model.User;
 import org.springframework.stereotype.Service;
 
@@ -9,6 +10,6 @@ import java.util.List;
 public interface UserService {
     List<User> getUsers();
     List<User> getUsersById(Integer id);
-    User updateUser(Integer id, User user);
+    User updateUser(Integer id, UserUpdateDTO user);
     void deleteUser(Integer id);
 }

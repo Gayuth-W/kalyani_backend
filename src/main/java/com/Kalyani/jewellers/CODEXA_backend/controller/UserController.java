@@ -2,6 +2,7 @@ package com.Kalyani.jewellers.CODEXA_backend.controller;
 
 import com.Kalyani.jewellers.CODEXA_backend.dto.LoginDTO;
 import com.Kalyani.jewellers.CODEXA_backend.dto.RegisterDTO;
+import com.Kalyani.jewellers.CODEXA_backend.dto.UserUpdateDTO;
 import com.Kalyani.jewellers.CODEXA_backend.model.User;
 import com.Kalyani.jewellers.CODEXA_backend.model.UserPrincipal;
 import com.Kalyani.jewellers.CODEXA_backend.response.LoginResponse;
@@ -86,7 +87,7 @@ public class UserController {
      * @return Updated User object
      */
     @PutMapping("/update-user/{id}")
-    public User updateUser(@PathVariable Integer id, @RequestBody User user) {
+    public User updateUser(@PathVariable Integer id, @RequestBody UserUpdateDTO user) {
         return userService.updateUser(id, user);
     }
 
