@@ -1,5 +1,6 @@
 package com.Kalyani.jewellers.CODEXA_backend.service.implementation;
 
+import com.Kalyani.jewellers.CODEXA_backend.dto.UserUpdateDTO;
 import com.Kalyani.jewellers.CODEXA_backend.model.User;
 import com.Kalyani.jewellers.CODEXA_backend.repository.UserRepository;
 import com.Kalyani.jewellers.CODEXA_backend.service.JWTService;
@@ -39,14 +40,13 @@ public class UserServiceImpl implements UserService {
 
     //update the user by id
     @Override
-    public User updateUser(Integer id, User user) {
+    public User updateUser(Integer id, UserUpdateDTO user) {
         User existingUser = userRepository.findByUserId(id).orElseThrow(() -> new RuntimeException("User not found with id: " + id));
-        existingUser.setPasswordHash(encoder.encode(user.getPasswordHash()));
         existingUser.setRole(user.getRole());
         existingUser.setUserFname(user.getUserFname());
         existingUser.setUserLname(user.getUserLname());
         existingUser.setEmail(user.getEmail());
-        existingUser.setActive(user.getActive());
+        existingUser.setActive(user.isActive());
         return userRepository.save(existingUser);
     }
 
